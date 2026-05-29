@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Course Registration System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DAA Explorers</p>
+        <h1>Smart Course Registration System</h1>
+        <p class="intro">
+          Allocate courses fairly with timetable conflict detection, credit limits,
+          seat capacity checks, sorted preferences, and bipartite matching.
+        </p>
+      </div>
+      <div class="metrics" aria-label="System summary">
+        <div>
+          <span id="studentCount">0</span>
+          <small>Students</small>
+        </div>
+        <div>
+          <span id="courseCount">0</span>
+          <small>Courses</small>
+        </div>
+        <div>
+          <span id="seatCount">0</span>
+          <small>Total Seats</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-bar" aria-label="Registration controls">
+      <button id="runMatching" type="button">Run Smart Allocation</button>
+      <button id="resetData" type="button" class="secondary">Reset Result</button>
+      <label>
+        Max credits per student
+        <input id="creditLimit" type="number" min="2" max="16" step="1" value="8">
+      </label>
+      <p id="statusMessage" class="status-message">Loading project data...</p>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel">
+        <div class="panel-title">
+          <h2>Students & Preferences</h2>
+          <p>Preferences are loaded from the backend and sorted before matching.</p>
+        </div>
+        <div id="studentList" class="list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-title">
+          <h2>Course Catalogue</h2>
+          <p>The backend stores course information and exposes it through API routes.</p>
+        </div>
+        <div id="courseList" class="list"></div>
+      </article>
+    </section>
+
+    <section class="results">
+      <article class="panel">
+        <div class="panel-title">
+          <h2>Final Allocation</h2>
+          <p>The backend runs matching and returns the final course allocation.</p>
+        </div>
+        <div id="allocationList" class="allocation-grid"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-title">
+          <h2>System Architecture</h2>
+          <p>The proposal workflow represented as a full-stack web module.</p>
+        </div>
+        <ol class="flow">
+          <li>Frontend User Input</li>
+          <li>Backend Data Storage</li>
+          <li>Graph Construction</li>
+          <li>Maximum Bipartite Matching</li>
+          <li>Conflict Detection</li>
+          <li>API Result Output</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="algorithm-note">
+      <h2>Algorithm Log</h2>
+      <pre id="algorithmLog" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

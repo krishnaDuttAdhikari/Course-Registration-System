@@ -1,0 +1,18 @@
+{
+  "name": "smart-course-registration-system",
+  "version": "1.0.0",
+  "description": "Full-stack web application for smart course registration using graph-based allocation.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "keywords": [
+    "course-registration",
+    "bipartite-matching",
+    "daa",
+    "web-application"
+  ],
+  "author": "DAA Explorers",
+  "license": "MIT"
+}
